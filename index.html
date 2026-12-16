@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>DEV GENEILSON | Experiência Digital</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#050914;--cyan:#00e5ff;--text:#f0f6ff;--muted:#91a4bc}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grid-bg{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#168cff12 1px,transparent 1px),linear-gradient(90deg,#168cff12 1px,transparent 1px);background-size:45px 45px;transform:perspective(500px) rotateX(55deg) scale(1.8);transform-origin:center bottom;mask-image:linear-gradient(transparent,black 50%,transparent)}
+.glow{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(100px);opacity:.16;pointer-events:none}
+.glow-one{background:#07f;top:10%;left:-130px}
+.glow-two{background:#00d9ff;right:-140px;bottom:5%}
+
+header{position:fixed;top:0;left:0;width:100%;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;z-index:100;background:#050914f2;border-bottom:1px solid #168cff22}
+.logo{font-size:19px;font-weight:900;letter-spacing:-1px}
+.logo span,.signature span{color:var(--cyan)}
+nav{display:flex;gap:25px}
+nav a{font-size:12px;color:var(--muted)}
+nav a:hover{color:var(--cyan)}
+#menu-btn{display:none;border:1px solid #168cff55;background:#0b1930;color:var(--cyan);padding:7px 12px;border-radius:8px;font-size:20px;cursor:pointer}
+
+main,footer{position:relative;z-index:1}
+section{scroll-margin-top:70px}
+.hero{min-height:100vh;padding:150px 8% 90px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.hero-content{max-width:590px}
+.hero h1{font-size:clamp(38px,5.2vw,68px);line-height:1.13;font-weight:800;letter-spacing:-3px}
+#typing{display:block;min-height:2.3em}
+.gradient{background:linear-gradient(90deg,#168cff,#00e5ff,#8a9fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.description,.section-description{color:var(--muted);font-size:14px;line-height:1.9;margin-top:24px;max-width:490px}
+.buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.primary,.secondary{display:inline-flex;padding:15px 22px;border-radius:8px;font-size:12px;font-weight:700}
+.primary{color:#00101c;background:linear-gradient(110deg,#168cff,#00e5ff);box-shadow:0 0 25px #168cff55}
+.secondary{border:1px solid #168cff55}
+
+.visual{width:340px;height:340px;flex-shrink:0;position:relative;display:grid;place-items:center;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -18px}}
+.sphere{width:190px;height:190px;position:relative;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#00e5ff66,#168cff22 35%,transparent 70%);box-shadow:inset 0 0 30px #168cff66,0 0 50px #168cff66;animation:spin 12s linear infinite}
+.core{width:55px;height:55px;border-radius:50%;background:radial-gradient(circle,#fff,#00e5ff 30%,#168cff 70%);box-shadow:0 0 40px #00e5ff}
+.ring{position:absolute;inset:0;border:1px solid #00dfffaa;border-radius:50%}
+.ring-one{transform:rotateX(65deg) rotateY(25deg)}
+.ring-two{transform:rotateY(65deg) rotateX(25deg)}
+.ring-three{transform:rotateX(75deg) rotateZ(55deg)}
+@keyframes spin{to{rotate:360deg}}
+.orbit{position:absolute;border:1px solid #168cff66;border-radius:50%;width:270px;height:100px;animation:spin 10s linear infinite}
+.orbit-one{transform:rotate(35deg)}
+.orbit-two{transform:rotate(-35deg)}
+.orbit-three{transform:rotate(90deg);animation-direction:reverse}
+.floating-card{position:absolute;background:#07182bdc;border:1px solid #168cff66;padding:12px;border-radius:8px;font-size:9px;letter-spacing:1px;color:#bceaff}
+.card-top{top:25px;right:-10px}
+.card-bottom{bottom:25px;left:-15px}
+
+.section{padding:110px 8%;max-width:1450px;margin:auto}
+.section h2{font-size:clamp(29px,4vw,46px);letter-spacing:-2px;line-height:1.2}
+.section-description{margin-bottom:35px}
+.about-card{display:flex;gap:20px;align-items:center;padding:27px;border:1px solid #168cff44;background:linear-gradient(120deg,#0c1c32,#07101d);border-radius:14px;max-width:650px}
+.about-icon{font-size:35px;color:var(--cyan)}
+.about-card h3{font-size:16px;margin-bottom:9px}
+.about-card p,.service-card p,.project-info p{color:var(--muted);font-size:12px;line-height:1.8}
+.services-grid,.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}
+.service-card,.project-card{border:1px solid #168cff33;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#0b1a2d,#07101d)}
+.service-card{padding:27px}
+.service-card h3{font-size:16px;margin-bottom:12px}
+
+/* PROJETOS COM IMAGENS REAIS */
+.project-preview{height:260px;display:grid;place-items:center;overflow:hidden}
+.project-preview img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s ease}
+.project-card:hover .project-preview img{transform:scale(1.05)}
+.bg-papelaria{background:#fff}
+.bg-barbearia{background:#666}
+.bg-restaurante{background:#f2a93b}
+.bg-moda{background:#f3cdc8}
+.project-info{padding:20px}
+.project-info h3{font-size:17px;margin:0 0 7px}
+
+.contact{text-align:center;display:flex;flex-direction:column;align-items:center}
+footer{text-align:center;padding:25px 15px;border-top:1px solid #168cff22;font-size:9px;letter-spacing:1px;color:#6e849e}
+
+@media(max-width:850px){
+header{padding:18px 6%}
+#menu-btn{display:block}
+nav{position:absolute;top:100%;left:0;width:100%;padding:25px;background:#07101d;border-bottom:1px solid #168cff44;display:none;flex-direction:column;gap:23px}
+nav.active{display:flex}
+nav a{font-size:14px}
+.hero{flex-direction:column;align-items:flex-start;padding:135px 7% 100px}
+.hero-content{width:100%}
+.visual{align-self:center;width:290px;height:290px;scale:.85;margin:auto}
+}
+@media(max-width:480px){
+.hero h1{font-size:39px;letter-spacing:-2px}
+.services-grid,.projects-grid{grid-template-columns:1fr}
+.section{padding:80px 7%}
+.section h2{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="grid-bg"></div>
+<div class="glow glow-one"></div>
+<div class="glow glow-two"></div>
+
+<header>
+<a href="#inicio" class="logo">DEV<span>.</span>GENEILSON</a>
+<nav id="navigation">
+<a href="#inicio">Início</a>
+<a href="#sobre">Sobre</a>
+<a href="#servicos">Serviços</a>
+<a href="#projetos">Projetos</a>
+<a href="#contato">Contato</a>
+</nav>
+<button id="menu-btn" type="button" aria-label="Abrir menu">☰</button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="hero-content">
+<h1>Ideias que se tornam <span class="gradient" id="typing">experiências digitais.</span></h1>
+<p class="description">Desenvolvo sites modernos e soluções digitais que conectam negócios às oportunidades do mundo online.</p>
+<div class="buttons">
+<a href="#projetos" class="primary">Ver projetos</a>
+</div>
+</div>
+<div class="visual">
+<div class="orbit orbit-one"></div>
+<div class="orbit orbit-two"></div>
+<div class="orbit orbit-three"></div>
+<div class="sphere">
+<div class="core"></div>
+<div class="ring ring-one"></div>
+<div class="ring ring-two"></div>
+<div class="ring ring-three"></div>
+</div>
+<div class="floating-card card-top">Acredite na sua ideia</div>
+<div class="floating-card card-bottom">Comece hoje, evolua sempre</div>
+</div>
+</section>
+
+<section class="section" id="sobre">
+<h2>Criatividade com <span class="gradient">tecnologia.</span></h2>
+<p class="section-description">Sou Geneilson, desenvolvedor de projetos digitais. Meu foco é transformar ideias em experiências online modernas, funcionais e visualmente marcantes.</p>
+<div class="about-card">
+<div class="about-icon">⌘</div>
+<div>
+<h3>Desenvolvimento independente</h3>
+<p>Criação de experiências digitais personalizadas para profissionais e estabelecimentos.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="servicos">
+<h2>Soluções para o <span class="gradient">mundo digital.</span></h2>
+<div class="services-grid">
+<article class="service-card"><h3>Sites profissionais</h3><p>Sites modernos, responsivos e personalizados para negócios.</p></article>
+<article class="service-card"><h3>Catálogos digitais</h3><p>Apresentação de produtos, imagens e preços.</p></article>
+<article class="service-card"><h3>Painéis administrativos</h3><p>Interfaces para gerenciar produtos e informações.</p></article>
+<article class="service-card"><h3>Páginas de apresentação</h3><p>Páginas estratégicas para apresentar serviços e negócios.</p></article>
+</div>
+</section>
+
+<section class="section" id="projetos">
+<h2>Alguns <span class="gradient">projetos</span></h2>
+<div class="projects-grid">
+<article class="project-card">
+<div class="project-preview bg-moda"><img src="modabela.png" alt="Logo Bela Modas" loading="lazy"></div>
+<div class="project-info"><h3>Bela Modas</h3><p>Loja de roupas: vitrine com coleções, tamanhos e preços.</p></div>
+</article>
+<article class="project-card">
+<div class="project-preview bg-restaurante"><img src="restalrante.png" alt="Logo Cheiro da Terra - Comida Regional" loading="lazy"></div>
+<div class="project-info"><h3>Cheiro da Terra</h3><p>Comida regional: cardápio on-line e pedidos por mensagem.</p></div>
+</article>
+<article class="project-card">
+<div class="project-preview bg-barbearia"><img src="barbearia.png" alt="Logo Barber Navalha" loading="lazy"></div>
+<div class="project-info"><h3>Barber Navalha</h3><p>Barbearia: tabela de cortes e agendamento de horários.</p></div>
+</article>
+<article class="project-card">
+<div class="project-preview bg-papelaria"><img src="papelaria.png" alt="Logo Borcelle Papelaria" loading="lazy"></div>
+<div class="project-info"><h3>Borcelle Papelaria</h3><p>Papelaria: catálogo de produtos escolares e de escritório.</p></div>
+</article>
+</div>
+</section>
+
+<section class="section contact" id="contato">
+<h2>Seu próximo projeto <span class="gradient">começa aqui.</span></h2>
+<p class="section-description">Tem uma ideia ou precisa de um site para seu negócio? Vamos conversar.</p>
+<a id="whatsapp-btn" href="https://wa.me/5587981013096" class="primary" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+</section>
+</main>
+
+<footer>© 2026 Todos os direitos reservados.</footer>
+
+<script>
+// MENU
+const menuBtn = document.getElementById("menu-btn");
+const navigation = document.getElementById("navigation");
+
+function fecharMenu() {
+    navigation.classList.remove("active");
+    menuBtn.textContent = "☰";
+}
+
+menuBtn.addEventListener("click", () => {
+    const aberto = navigation.classList.toggle("active");
+    menuBtn.textContent = aberto ? "✕" : "☰";
+});
+
+document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        fecharMenu();
+        document.querySelector(link.getAttribute("href"))
+            .scrollIntoView({behavior: "smooth"});
+    });
+});
+
+// PARTÍCULAS
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particles = [], width, height;
+
+function resizeCanvas() {
+    width = canvas.width = innerWidth;
+    height = canvas.height = innerHeight;
+}
+
+function createParticles() {
+    particles = Array.from({length: innerWidth < 600 ? 35 : 75}, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + .5,
+        vx: (Math.random() - .5) * .4,
+        vy: (Math.random() - .5) * .4
+    }));
+}
+
+function drawParticles() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0,210,255,.45)";
+        ctx.fill();
+    });
+    requestAnimationFrame(drawParticles);
+}
+
+addEventListener("resize", resizeCanvas);
+resizeCanvas();
+createParticles();
+drawParticles();
+
+// TEXTO DIGITANDO
+const typing = document.getElementById("typing");
+const phrases = ["experiências digitais.", "sites profissionais.", "soluções tecnológicas.", "ideias inovadoras."];
+let phraseIndex = 0, charIndex = 0, deleting = false;
+
+function typeEffect() {
+    const phrase = phrases[phraseIndex];
+    charIndex += deleting ? -1 : 1;
+    typing.textContent = phrase.substring(0, charIndex);
+    let wait = deleting ? 35 : 75;
+    if (!deleting && charIndex === phrase.length) {
+        deleting = true;
+        wait = 1800;
+    } else if (deleting && charIndex === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+    setTimeout(typeEffect, wait);
+}
+typeEffect();
+
+// WHATSAPP
+const meuWhatsApp = "5587981013096";
+
+let numero = meuWhatsApp.replace(/\D/g, "");
+if (numero.length === 10 || numero.length === 11) numero = "55" + numero;
+const botao = document.getElementById("whatsapp-btn");
+if (numero) {
+    botao.href = "https://wa.me/" + numero + "?text=" +
+        encodeURIComponent("Olá, Geneilson! Gostaria de conversar sobre um projeto.");
+} else {
+    botao.addEventListener("click", () => alert("Falta configurar o número do WhatsApp."));
+}
+</script>
+</body>
+</html>
